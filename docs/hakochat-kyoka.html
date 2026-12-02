@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ハコチャットの使用について（許可を得るための資料・ひな形）</title>
+<meta name="robots" content="noindex">
+<style>
+  @page { size: A4; margin: 10mm 12mm; }
+  :root { --ink: #1f2328; --muted: #57606a; --line: #8c959f; --soft: #eef1f4; --accent: #1f6feb; }
+  * { box-sizing: border-box; }
+  html { background: #e9ecef; }
+  body {
+    margin: 0; color: var(--ink); background: #fff;
+    font: 10pt/1.32 "BIZ UDPGothic", "Yu Gothic UI", "Yu Gothic", "Meiryo", "Hiragino Sans", sans-serif;
+  }
+  .page { width: 210mm; min-height: 297mm; margin: 8mm auto; padding: 10mm 12mm; background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.15); }
+  @media print {
+    html, body { background: #fff; }
+    .page { width: auto; min-height: 0; margin: 0; padding: 0; box-shadow: none; }
+  }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid var(--ink); padding-bottom: 2mm; margin-bottom: 3mm; }
+  h1 { font-size: 15pt; margin: 0; letter-spacing: .02em; }
+  .meta { font-size: 9pt; color: var(--muted); text-align: right; white-space: nowrap; }
+  .lead { margin: 0 0 3mm; }
+  h2 { font-size: 11pt; margin: 3mm 0 1.2mm; padding-left: 2mm; border-left: 4px solid var(--accent); }
+  p { margin: 0 0 1.5mm; }
+  table { width: 100%; border-collapse: collapse; margin: 0 0 2mm; table-layout: fixed; }
+  th, td { border: 1px solid var(--line); padding: .7mm 1.5mm; vertical-align: top; text-align: left; }
+  th { background: var(--soft); font-weight: bold; font-size: 9.5pt; }
+  .data col.c1 { width: 21%; } .data col.c2 { width: 43%; } .data col.c3 { width: 36%; }
+  .ask col.c1 { width: 52%; } .ask col.c2 { width: 22%; } .ask col.c3 { width: 26%; }
+  .ask td { height: 9mm; vertical-align: middle; }
+  .check { line-height: 1.5; }
+  .ask .no { display: inline-block; width: 1.4em; font-weight: bold; }
+  .check { white-space: nowrap; font-size: 9.5pt; vertical-align: middle; }
+  .check span { display: inline-block; margin-right: 1.5mm; }
+  .check span::before { content: ""; display: inline-block; width: 3mm; height: 3mm; border: 1px solid var(--ink); margin-right: .8mm; vertical-align: -0.4mm; }
+  .note { font-size: 9pt; color: var(--muted); }
+  ul.rules { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 1.2mm 4mm; font-size: 9.5pt; }
+  ul.rules li { border-left: 2px solid var(--soft); padding-left: 2mm; }
+  ul.rules li b { display: block; }
+  .opinion { border: 1px solid var(--line); height: 16mm; padding: 1.2mm 1.8mm; font-size: 9pt; color: var(--muted); margin-bottom: 2mm; }
+  .sign { display: flex; justify-content: flex-end; gap: 10mm; font-size: 9.5pt; margin-top: 2mm; }
+  .sign span { border-bottom: 1px solid var(--ink); min-width: 45mm; display: inline-block; padding-bottom: .5mm; }
+  b { font-weight: bold; }
+  .howto { max-width: 210mm; margin: 8mm auto 0; padding: 3mm 5mm; background: #fff8c5; border: 1px solid #d4a72c; border-radius: 2mm; font-size: 10pt; }
+  .howto ul { margin: 1mm 0 0; padding-left: 5mm; }
+  .page[contenteditable]:focus { outline: 2px dashed #d4a72c; outline-offset: 2mm; }
+  @media print { .howto { display: none; } }
+  .try { background: var(--soft); padding: 2mm 3mm; border-radius: 1.5mm; font-size: 9.5pt; margin: 0 0 2mm; }
+  .try a { color: var(--accent); text-decoration: none; word-break: break-all; }
+  .qrs { display: flex; gap: 6mm; margin-top: 1.5mm; }
+  .qrs figure { display: flex; align-items: center; gap: 2.5mm; margin: 0; flex: 1; }
+  .qrs svg { width: 20mm; height: 20mm; flex: none; background: #fff; padding: 1mm; }
+  .qrs figcaption { font-size: 8.5pt; line-height: 1.35; }
+  .page { position: relative; }
+  .pno { position: absolute; bottom: 6mm; left: 0; right: 0; text-align: center; font-size: 8.5pt; color: var(--muted); }
+  @media print { .page { min-height: 277mm; } .page + .page { break-before: page; } }
+  .ask td { height: 12mm; }
+  .opinion { height: 40mm; }
+</style>
+</head>
+<body>
+<div class="howto">
+  <b>この資料について</b>：ハコチャットを使いたい先生が、学校で許可を得るときに使うひな形です（ハコチャット 1.0.0 の内容）。
+  <ul>
+    <li>文字をクリックすると、その場で書き換えられます。提出日・申請者・部活動の名前を書き、学校に合わない項目（学校外の人を入れる・保護者へのメールなど）は消してください。</li>
+    <li>書き換えたら、Ctrl＋P で印刷するか、「PDF に保存」してください（A4・3枚）。書き換えた内容は、このページを閉じると消えます。</li>
+    <li>この説明の枠は、印刷されません。</li>
+  </ul>
+</div>
+<div class="page" contenteditable="true" spellcheck="false">
+
+  <header>
+    <h1>部活動の連絡アプリ「ハコチャット」の使用について</h1>
+    <div class="meta">提出日　　　年　　月　　日<br>申請者</div>
+  </header>
+
+  <p class="lead">（　　　　）部の連絡に、チャットのアプリ「ハコチャット」を使いたいと考えています。使ってよいかどうか、ご判断をお願いします。アプリは学校の Google アカウントの中で動き、投稿・名簿・ファイルは学校の共有ドライブに保存します。作者や外部のサーバーには送りません。</p>
+
+  <h2>ハコチャットとは</h2>
+  <p>部活動・クラブの連絡のためのチャットです。学校の Google アカウントに、テンプレート（Google Apps Script）をコピーして使います。共有ドライブのフォルダ1つが、話題ごとの部屋（チャンネル）1つになり、添付したファイルはそのフォルダに自動で入ります。投稿ごとに、だれが読んだかが分かります。欠席連絡のボタンと一覧、保護者へのメールのお知らせ（1日1回）もあります。作者が個人で作り、無料で公開しています。</p>
+  <p><b>Classroom との使い分け</b>：Classroom は授業の課題に、ハコチャットは部活動の連絡に使います。Classroom では話題ごとに分けられず、学校の外の指導者や保護者は入れません。</p>
+  <div class="try">
+    <b>試してみるには</b>：体験版（ログイン不要）を開くと、見本のデータで、先生・生徒・保護者などの画面を切り替えて試せます。データは開いた端末の中だけにあり、外には送りません。<br>
+    <a href="https://yoshifumi-tsubomoto.github.io/hakochat/demo/">yoshifumi-tsubomoto.github.io/hakochat/demo/</a>　／　紹介：<a href="https://yoshifumi-tsubomoto.github.io/apps/hakochat/">yoshifumi-tsubomoto.github.io/apps/hakochat/</a>
+  </div>
+
+  <h2>データの置き場所</h2>
+  <table class="data">
+    <colgroup><col class="c1"><col class="c2"><col class="c3"></colgroup>
+    <thead><tr><th>データ</th><th>置き場所</th><th>外に送るか</th></tr></thead>
+    <tbody>
+      <tr><td>名簿（名前・メールアドレス・区分・学年）</td><td>先生だけがメンバーの共有ドライブのスプレッドシート</td><td>送らない</td></tr>
+      <tr><td>投稿・既読・スタンプ</td><td>同上</td><td>送らない</td></tr>
+      <tr><td>欠席連絡と、先生・指導者へのメモ</td><td>同上（メモは本人と先生・指導者だけが見られる）</td><td>送らない</td></tr>
+      <tr><td>添付ファイル</td><td>部屋（チャンネル）にした共有ドライブのフォルダ</td><td>送らない</td></tr>
+      <tr><td>保護者へのお知らせ</td><td>新しい投稿があった日だけ、1日1回、保護者のメールアドレスあてに送る（各投稿の最初の50文字まで。先生・指導者へのメモは入れない）</td><td>保護者あてのメールだけ（使うときだけ）</td></tr>
+      <tr><td>新しい版の知らせ</td><td>管理者の画面が、公開されている版の番号のファイルを読みに行く</td><td>学校のデータは送らない</td></tr>
+    </tbody>
+  </table>
+
+
+  <div class="pno">1 / 3</div>
+</div>
+
+<div class="page" contenteditable="true" spellcheck="false">
+  <header>
+    <h1>部活動の連絡アプリ「ハコチャット」の使用について（安全面）</h1>
+    <div class="meta">提出日　　　年　　月　　日<br>申請者</div>
+  </header>
+
+  <h2>心配されることと、ハコチャットでの対応</h2>
+  <table>
+    <colgroup><col style="width:28%"><col></colgroup>
+    <thead><tr><th>心配されること</th><th>ハコチャットでの対応</th></tr></thead>
+    <tbody>
+      <tr><td>生徒どうしの見えない会話</td><td>1対1の会話の機能はありません。すべて部屋（チャンネル）でのやり取りで、先生はすべての部屋を見られます</td></tr>
+      <tr><td>部外者の参加</td><td>先生が名簿に登録した人だけが使えます。登録のない人は何も見られず、「停止」にすればすぐに使えなくなります</td></tr>
+      <tr><td>投稿の削除による証拠隠し</td><td>削除しても記録が残り、先生が確かめられます</td></tr>
+      <tr><td>保護者どうしの個人情報</td><td>保護者は決められた部屋だけを見られます。既読は人数だけを出し、ほかの人のメールアドレスはどの画面にも出しません</td></tr>
+      <tr><td>欠席の理由などの情報</td><td>理由の欄はありません。メモ欄は、本人と先生・指導者だけが見られます</td></tr>
+      <tr><td>学校の外の人のログイン</td><td>確かめるのはメールアドレスだけで、ドライブなどへのアクセスの許可は求めません</td></tr>
+      <tr><td>卒業・退会のあと</td><td>「名簿から削除」で、名前とメールアドレスを消し、フォルダの共有も外します（過去の投稿は「退会したメンバー」として残ります）</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Google Chat との違い</h2>
+  <p>生徒の学校アカウントで Google Chat を使えないようにしている学校もあります。その理由に当たらないかを、ご判断ください。</p>
+  <table>
+    <colgroup><col style="width:28%"><col><col></colgroup>
+    <thead><tr><th></th><th>Google Chat（一般的な機能）</th><th>ハコチャット</th></tr></thead>
+    <tbody>
+      <tr><td>1対1の会話</td><td>できる</td><td>できない</td></tr>
+      <tr><td>先生によるやり取りの確認</td><td>個別の会話は、参加者以外は見られない</td><td>すべての部屋を見られる</td></tr>
+      <tr><td>使える人・外部の人の参加</td><td>学校の管理コンソールの設定による</td><td>先生が登録した人だけが、決められた範囲で参加</td></tr>
+    </tbody>
+  </table>
+
+  <h2>残る課題と、想定している対応</h2>
+  <table>
+    <colgroup><col style="width:18%"><col style="width:42%"><col></colgroup>
+    <thead><tr><th>課題</th><th>内容</th><th>想定している対応</th></tr></thead>
+    <tbody>
+      <tr><td>見守りの限界</td><td>不適切な投稿を自動で見つける機能はありません</td><td>利用のきまりを決め、先生が定期的に確かめる</td></tr>
+      <tr><td>ファイルの見える範囲</td><td>活動の共有ドライブのファイルは、メンバーの生徒がドライブから直接見られます（限定の部屋のファイルも）</td><td>隠す必要があるファイルは、先生だけの共有ドライブの部屋で扱う</td></tr>
+      <tr><td>個人情報の保管</td><td>名前・メールアドレス・保護者のアドレス・欠席のメモなどをスプレッドシートに保管します</td><td>先生だけがメンバーの共有ドライブに置く。卒業・退会のときに名簿から削除する</td></tr>
+      <tr><td>学校の外の人の画面</td><td>学校の外の人には、Google の許可の画面と、Google が付ける案内の帯が出ます</td><td>画面の写真つきの案内を用意する</td></tr>
+      <tr><td>保守</td><td>個人が作ったアプリで、メーカーの保守はありません</td><td>手引きのとおりに運用する。新しい版はファイルを貼り替えて更新する</td></tr>
+      <tr><td>引き継ぎ</td><td>アプリは、公開した先生のアカウントの権限で動きます</td><td>異動や退職の前に、別の先生が公開し直す（手引きに手順あり）</td></tr>
+    </tbody>
+  </table>
+
+  <h2>試験利用の進め方（案）</h2>
+  <p>① 生徒だけで2〜3週間試し、不具合や利用のきまりを確かめる　→　② 安定してから、学校の外の指導者・保護者へ広げる</p>
+
+  <div class="pno">2 / 3</div>
+</div>
+
+<div class="page" contenteditable="true" spellcheck="false">
+  <header>
+    <h1>部活動の連絡アプリ「ハコチャット」の使用について（判断のお願い）</h1>
+    <div class="meta">提出日　　　年　　月　　日<br>申請者</div>
+  </header>
+
+  <h2>許可をお願いしたいこと</h2>
+  <p>次の10のことについて、判断をいただけますか。「判断」の欄の□に✓を付け、ご意見があれば右の欄にお書きください。</p>
+  <table class="ask">
+    <colgroup><col class="c1"><col class="c2"><col class="c3"></colgroup>
+    <thead><tr><th>お願いすること</th><th>判断</th><th>ご意見・条件</th></tr></thead>
+    <tbody>
+      <tr><td><span class="no">1.</span>部活動の連絡に、ハコチャットを使う（先生と生徒。学校の Google アカウントのまま使います）</td><td class="check"><span>許可</span><span>条件つき</span><br><span>不可</span><span>要相談</span></td><td></td></tr>
+      <tr><td><span class="no">2.</span>データを置く「先生だけがメンバーの共有ドライブ」と、部屋にする「活動の共有ドライブ」を使う（新しく作る場合を含む）</td><td class="check"><span>許可</span><span>条件つき</span><br><span>不可</span><span>要相談</span></td><td></td></tr>
+      <tr><td><span class="no">3.</span>学校の外の指導者（地域クラブの指導者など）を、Google アカウントで入れる</td><td class="check"><span>許可</span><span>条件つき</span><br><span>不可</span><span>要相談</span></td><td></td></tr>
+      <tr><td><span class="no">4.</span>保護者を、Google アカウントで入れる（入れる部屋は先生が決めます）</td><td class="check"><span>許可</span><span>条件つき</span><br><span>不可</span><span>要相談</span></td><td></td></tr>
+      <tr><td><span class="no">5.</span>保護者に、新しい投稿があった日だけ1日1回、メールでお知らせを送る</td><td class="check"><span>許可</span><span>条件つき</span><br><span>不可</span><span>要相談</span></td><td></td></tr>
+      <tr><td><span class="no">6.</span>欠席・遅刻・早退の連絡を、ハコチャットで受ける（電話などでの連絡も、今までどおり受けます）</td><td class="check"><span>許可</span><span>条件つき</span><br><span>不可</span><span>要相談</span></td><td></td></tr>
+      <tr><td><span class="no">7.</span>生徒は学校のアカウントで使う（1対1の会話がなく、先生がすべての部屋を見られるので、Google Chat を使えないようにしている理由には当たらないと考えています）</td><td class="check"><span>許可</span><span>条件つき</span><br><span>不可</span><span>要相談</span></td><td></td></tr>
+      <tr><td><span class="no">8.</span>保護者には、登録のときに個人情報の扱い方を説明して、同意を得る</td><td class="check"><span>許可</span><span>条件つき</span><br><span>不可</span><span>要相談</span></td><td></td></tr>
+      <tr><td><span class="no">9.</span>3・4に、教育委員会の許可や届け出が要りますか</td><td class="check"><span>要る</span><span>要らない</span></td><td></td></tr>
+      <tr><td><span class="no">10.</span>ほかの部活動の顧問にすすめる、校内研修で紹介する</td><td class="check"><span>許可</span><span>条件つき</span><br><span>不可</span><span>要相談</span></td><td></td></tr>
+    </tbody>
+  </table>
+  <div class="opinion">全体についてのご意見</div>
+
+  <div class="sign"><div>確認日 <span></span></div><div>確認者 <span></span></div></div>
+  <div class="pno">3 / 3</div>
+</div>
+</body>
+</html>
