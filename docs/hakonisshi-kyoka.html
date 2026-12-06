@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ハコ日誌の使用について（許可を得るための資料・ひな形）</title>
+<meta name="robots" content="noindex">
+<style>
+  @page { size: A4; margin: 10mm 12mm; }
+  :root { --ink: #1f2328; --muted: #57606a; --line: #8c959f; --soft: #eef1f4; --accent: #1f6feb; }
+  * { box-sizing: border-box; }
+  html { background: #e9ecef; }
+  body {
+    margin: 0; color: var(--ink); background: #fff;
+    font: 10pt/1.32 "BIZ UDPGothic", "Yu Gothic UI", "Yu Gothic", "Meiryo", "Hiragino Sans", sans-serif;
+  }
+  .page { width: 210mm; min-height: 297mm; margin: 8mm auto; padding: 10mm 12mm; background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.15); }
+  @media print {
+    html, body { background: #fff; }
+    .page { width: auto; min-height: 0; margin: 0; padding: 0; box-shadow: none; }
+  }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid var(--ink); padding-bottom: 2mm; margin-bottom: 3mm; }
+  h1 { font-size: 15pt; margin: 0; letter-spacing: .02em; }
+  .meta { font-size: 9pt; color: var(--muted); text-align: right; white-space: nowrap; }
+  .lead { margin: 0 0 3mm; }
+  h2 { font-size: 11pt; margin: 3mm 0 1.2mm; padding-left: 2mm; border-left: 4px solid var(--accent); }
+  p { margin: 0 0 1.5mm; }
+  table { width: 100%; border-collapse: collapse; margin: 0 0 2mm; table-layout: fixed; }
+  th, td { border: 1px solid var(--line); padding: .7mm 1.5mm; vertical-align: top; text-align: left; }
+  th { background: var(--soft); font-weight: bold; font-size: 9.5pt; }
+  .data col.c1 { width: 21%; } .data col.c2 { width: 43%; } .data col.c3 { width: 36%; }
+  .ask col.c1 { width: 52%; } .ask col.c2 { width: 22%; } .ask col.c3 { width: 26%; }
+  .ask td { height: 9mm; vertical-align: middle; }
+  .check { line-height: 1.5; }
+  .ask .no { display: inline-block; width: 1.4em; font-weight: bold; }
+  .check { white-space: nowrap; font-size: 9.5pt; vertical-align: middle; }
+  .check span { display: inline-block; margin-right: 1.5mm; }
+  .check span::before { content: ""; display: inline-block; width: 3mm; height: 3mm; border: 1px solid var(--ink); margin-right: .8mm; vertical-align: -0.4mm; }
+  .note { font-size: 9pt; color: var(--muted); }
+  ul.rules { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 1.2mm 4mm; font-size: 9.5pt; }
+  ul.rules li { border-left: 2px solid var(--soft); padding-left: 2mm; }
+  ul.rules li b { display: block; }
+  .opinion { border: 1px solid var(--line); height: 16mm; padding: 1.2mm 1.8mm; font-size: 9pt; color: var(--muted); margin-bottom: 2mm; }
+  .sign { display: flex; justify-content: flex-end; gap: 10mm; font-size: 9.5pt; margin-top: 2mm; }
+  .sign span { border-bottom: 1px solid var(--ink); min-width: 45mm; display: inline-block; padding-bottom: .5mm; }
+  b { font-weight: bold; }
+  .howto { max-width: 210mm; margin: 8mm auto 0; padding: 3mm 5mm; background: #fff8c5; border: 1px solid #d4a72c; border-radius: 2mm; font-size: 10pt; }
+  .howto ul { margin: 1mm 0 0; padding-left: 5mm; }
+  .page[contenteditable]:focus { outline: 2px dashed #d4a72c; outline-offset: 2mm; }
+  @media print { .howto { display: none; } }
+  .try { background: var(--soft); padding: 2mm 3mm; border-radius: 1.5mm; font-size: 9.5pt; margin: 0 0 2mm; }
+  .try a { color: var(--accent); text-decoration: none; word-break: break-all; }
+  .qrs { display: flex; gap: 6mm; margin-top: 1.5mm; }
+  .qrs figure { display: flex; align-items: center; gap: 2.5mm; margin: 0; flex: 1; }
+  .qrs svg { width: 20mm; height: 20mm; flex: none; background: #fff; padding: 1mm; }
+  .qrs figcaption { font-size: 8.5pt; line-height: 1.35; }
+  .page { position: relative; }
+  .pno { position: absolute; bottom: 6mm; left: 0; right: 0; text-align: center; font-size: 8.5pt; color: var(--muted); }
+  @media print { .page { min-height: 277mm; } .page + .page { break-before: page; } }
+  .ask td { height: 12mm; }
+  .opinion { height: 40mm; }
+</style>
+</head>
+<body>
+<div class="howto">
+  <b>この資料について</b>：ハコ日誌を使いたい先生が、学校で許可を得るときに使うひな形です（ハコ日誌 1.8.0 の内容）。
+  <ul>
+    <li>文字をクリックすると、その場で書き換えられます。提出日・申請者・部活動の名前を書き、学校に合わない項目（AI への相談・ハコチャットとのつなぎなど）は消してください。</li>
+    <li>書き換えたら、Ctrl＋P で印刷するか、「PDF に保存」してください（A4・3枚）。書き換えた内容は、このページを閉じると消えます。</li>
+    <li>この説明の枠は、印刷されません。</li>
+  </ul>
+</div>
+<div class="page" contenteditable="true" spellcheck="false">
+
+  <header>
+    <h1>部活動の日誌アプリ「ハコ日誌」の使用について</h1>
+    <div class="meta">提出日　　　年　　月　　日<br>申請者</div>
+  </header>
+
+  <p class="lead">（　　　　）部の活動の記録（部日誌）に、アプリ「ハコ日誌」を使いたいと考えています。使ってよいかどうか、ご判断をお願いします。アプリは学校の Google アカウントの中で動き、日誌・名簿は先生だけが見られる場所のスプレッドシートに保存します。作者や外部のサーバーには送りません。</p>
+
+  <h2>ハコ日誌とは</h2>
+  <p>部活動・クラブの日誌のアプリです。部員は学校のアカウントで、活動のはじめに「予定」、終わりに「やったこと・振り返り」「次回やること」を自分の欄に書き、ほかの部員の記録も見られます。前回の「次回やること」は次の活動の予定の欄に出るので、振り返りが次の活動につながります。大会などの締切と「あと何日」、班ごとのタスク（担当・かけた時間・終わる日の見込み）も扱えます。学校の Google アカウントにテンプレート（スプレッドシート1つ）をコピーして使います。作者が個人で作り、無料で公開しています。</p>
+  <div class="try">
+    <b>試してみるには</b>：体験版（ログイン不要）を開くと、見本のデータで、先生・部員の画面を切り替えて試せます。データは開いた端末の中だけにあり、外には送りません。<br>
+    <a href="https://yoshifumi-tsubomoto.github.io/hakochat/hakonisshi/demo/">yoshifumi-tsubomoto.github.io/hakochat/hakonisshi/demo/</a>　／　紹介：<a href="https://yoshifumi-tsubomoto.github.io/apps/hakonisshi/">yoshifumi-tsubomoto.github.io/apps/hakonisshi/</a>
+  </div>
+
+  <h2>データの置き場所</h2>
+  <table class="data">
+    <colgroup><col class="c1"><col class="c2"><col class="c3"></colgroup>
+    <thead><tr><th>データ</th><th>置き場所</th><th>外に送るか</th></tr></thead>
+    <tbody>
+      <tr><td>名簿（部員ID・氏名・学年・組・メールアドレス）</td><td>ハコ日誌DB（先生のマイドライブか、先生だけがメンバーの共有ドライブに置くスプレッドシート）</td><td>送らない</td></tr>
+      <tr><td>日誌（予定・やったこと・次回やること・出欠）、コメント、タスク、締切</td><td>同上</td><td>送らない</td></tr>
+      <tr><td>都合（来られない日など）</td><td>同上（理由は本人と先生だけが見られる）</td><td>送らない</td></tr>
+      <tr><td>活動日・行事・時間・場所</td><td>活動予定表（部員と使うフォルダ。個人情報は書かない）</td><td>送らない</td></tr>
+      <tr><td>AI への相談文（使う設定にしたときだけ）</td><td>使う人が相談文をコピーして、学校で使ってよい AI に自分で貼る（アプリから送ることはしない）。名前は「部員A」などに置き換え、メール・出欠・コメントは入れない</td><td>使う人が自分で貼るときだけ（ふだんは使わない設定）</td></tr>
+      <tr><td>新しい版の知らせ</td><td>先生の画面が、公開されている版の番号のファイルを読みに行く</td><td>学校のデータは送らない</td></tr>
+    </tbody>
+  </table>
+
+  <div class="pno">1 / 3</div>
+</div>
+
+<div class="page" contenteditable="true" spellcheck="false">
+  <header>
+    <h1>部活動の日誌アプリ「ハコ日誌」の使用について（安全面）</h1>
+    <div class="meta">提出日　　　年　　月　　日<br>申請者</div>
+  </header>
+
+  <h2>心配されることと、ハコ日誌での対応</h2>
+  <table>
+    <colgroup><col style="width:28%"><col></colgroup>
+    <thead><tr><th>心配されること</th><th>ハコ日誌での対応</th></tr></thead>
+    <tbody>
+      <tr><td>ほかの部員の記録の書き換え</td><td>部員が書けるのは自分の欄と、コメント・全体の予定・自分の班の締切と予定だけです。ほかの人の日誌は見るだけです</td></tr>
+      <tr><td>データのスプレッドシートが生徒に見られる</td><td>ハコ日誌DB は先生だけの場所に置きます。生徒と共有されていたり、公開されていたりすると、先生の画面に「⚠ 確認してください」と出ます（6時間ごとに確かめます）</td></tr>
+      <tr><td>部外者の参加</td><td>学校のアカウントで動きます。部員シートにない人が開いたときは、見るだけで書き込めません</td></tr>
+      <tr><td>メールアドレスの表示</td><td>部員の画面には、ほかの人のメールアドレスを出しません。ハコ日誌DB へのリンクも先生だけに出します</td></tr>
+      <tr><td>来られない理由などの情報</td><td>都合の理由は、本人と先生だけが見られます。全員に見えるのは時間だけです</td></tr>
+      <tr><td>AI への情報の持ち出し</td><td>「🤖 AI に相談」は、先生が使う設定にしたときだけ出ます。アプリから AI に送ることはせず、名前は「部員A」などに置き換えます</td></tr>
+      <tr><td>卒業・退部のあと</td><td>先生の画面の「🎓 卒業・退部した部員」で、名簿から外し、コメントやタスクの履歴に残る名前とメールアドレスを消せます（日誌は「退会したメンバー」として残ります）</td></tr>
+    </tbody>
+  </table>
+
+  <h2>残る課題と、想定している対応</h2>
+  <table>
+    <colgroup><col style="width:18%"><col style="width:42%"><col></colgroup>
+    <thead><tr><th>課題</th><th>内容</th><th>想定している対応</th></tr></thead>
+    <tbody>
+      <tr><td>本文の中の名前</td><td>本文の中にほかの人が書いた名前（「○○さんと実験した」など）は、名簿から消しても残ります</td><td>気になるときは、先生がハコ日誌DB で直す</td></tr>
+      <tr><td>保存の期間</td><td>日誌が年ごとにたまっていきます</td><td>学校の文書の保存のきまりに合わせて残す年数を決め、過ぎた分を消す</td></tr>
+      <tr><td>共有ドライブのメンバー</td><td>共有ドライブに置いたときは、アプリが共有ドライブのメンバーまでは確かめられないことがあります</td><td>先生だけがメンバーの共有ドライブに置く</td></tr>
+      <tr><td>保守</td><td>個人が作ったアプリで、メーカーの保守はありません</td><td>手引きのとおりに運用する。新しい版はファイルを貼り替えて更新する</td></tr>
+      <tr><td>引き継ぎ</td><td>アプリは、公開した先生のアカウントの権限で動きます</td><td>異動や退職の前に、別の先生がオーナーになって公開し直す（手引きに手順あり）</td></tr>
+    </tbody>
+  </table>
+
+  <h2>試験利用の進め方（案）</h2>
+  <p>① 先生と一部の部員で2〜3週間試し、書き方や利用のきまりを確かめる　→　② 部員全員に広げる</p>
+
+  <div class="pno">2 / 3</div>
+</div>
+
+<div class="page" contenteditable="true" spellcheck="false">
+  <header>
+    <h1>部活動の日誌アプリ「ハコ日誌」の使用について（判断のお願い）</h1>
+    <div class="meta">提出日　　　年　　月　　日<br>申請者</div>
+  </header>
+
+  <h2>許可をお願いしたいこと</h2>
+  <p>次の8つのことについて、判断をいただけますか。「判断」の欄の□に✓を付け、ご意見があれば右の欄にお書きください。</p>
+  <table class="ask">
+    <colgroup><col class="c1"><col class="c2"><col class="c3"></colgroup>
+    <thead><tr><th>お願いすること</th><th>判断</th><th>ご意見・条件</th></tr></thead>
+    <tbody>
+      <tr><td><span class="no">1.</span>部活動の記録（部日誌）に、ハコ日誌を使う（先生と部員。学校の Google アカウントのまま使います）</td><td class="check"><span>許可</span><span>条件つき</span><br><span>不可</span><span>要相談</span></td><td></td></tr>
+      <tr><td><span class="no">2.</span>日誌と名簿を、ハコ日誌DB（先生だけの場所のスプレッドシート）に保存する</td><td class="check"><span>許可</span><span>条件つき</span><br><span>不可</span><span>要相談</span></td><td></td></tr>
+      <tr><td><span class="no">3.</span>部員どうしが、おたがいの日誌とコメントを見られるようにする（書けるのは自分の欄だけ）</td><td class="check"><span>許可</span><span>条件つき</span><br><span>不可</span><span>要相談</span></td><td></td></tr>
+      <tr><td><span class="no">4.</span>日誌を残す年数（3年・5年・10年・その他　　年）</td><td class="check"><span>3年</span><span>5年</span><br><span>10年</span><span>要相談</span></td><td></td></tr>
+      <tr><td><span class="no">5.</span>「🤖 AI に相談」を使う（相談文を、学校で使ってよい AI に先生や部員が自分で貼る。名前は「部員A」などに置き換え）</td><td class="check"><span>許可</span><span>条件つき</span><br><span>不可</span><span>要相談</span></td><td></td></tr>
+      <tr><td><span class="no">6.</span>ハコチャットとつないで、欠席の連絡を使える時間の計算に入れる（読むのは欠席の日付と種類だけ。理由やメモは読みません）</td><td class="check"><span>許可</span><span>条件つき</span><br><span>不可</span><span>要相談</span></td><td></td></tr>
+      <tr><td><span class="no">7.</span>5に、教育委員会の許可が要りますか</td><td class="check"><span>要る</span><span>要らない</span></td><td></td></tr>
+      <tr><td><span class="no">8.</span>ほかの部活動の顧問にすすめる、校内研修で紹介する</td><td class="check"><span>許可</span><span>条件つき</span><br><span>不可</span><span>要相談</span></td><td></td></tr>
+    </tbody>
+  </table>
+  <div class="opinion">全体についてのご意見</div>
+
+  <div class="sign"><div>確認日 <span></span></div><div>確認者 <span></span></div></div>
+  <div class="pno">3 / 3</div>
+</div>
+</body>
+</html>
