@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 1560" role="img" aria-label="コマナビ スプレッドシート版のデータの流れ。プログラム（app.html と Code.gs）は、はじめに先生が GitHub からダウンロードして、学校の Google ドライブに置く。時間割・先生の氏名・メモは、学校の Google ドライブのスプレッドシートにだけ保存する。編集する先生の端末と、見る人の端末は、学校の Google の Apps Script とだけやりとりする。Supabase も Vercel も使わない。ほかの先生の変更は、記録シートの通し番号を見て、変わった行だけが届く。作者には何も届かない。">
+<defs><marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="bs" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#2563eb"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0f766e"/></marker><marker id="gs" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#0f766e"/></marker><marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker><marker id="os" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#c2410c"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b91c1c"/></marker><marker id="rs" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#b91c1c"/></marker><marker id="d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker><marker id="ds" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#7c3aed"/></marker><marker id="k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#a16207"/></marker><marker id="ks" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#a16207"/></marker></defs><rect width="820" height="1560" fill="#ffffff"/>
+<rect x="10" y="10" width="800" height="1540" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<text x="410" y="44" font-size="22" fill="#1e293b" font-weight="bold" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">スプレッドシート版（試験版）</text>
+<rect x="300" y="66" width="220" height="78" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="410.0" y="90" font-size="16" fill="#2563eb" font-weight="bold" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">GitHub（Release）</text>
+<text x="410.0" y="112" font-size="13.5" fill="#475569" font-weight="normal" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">app.html・Code.gs</text>
+<text x="410.0" y="131" font-size="13.5" fill="#475569" font-weight="normal" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">はじめに1回ダウンロード</text>
+<rect x="600" y="66" width="190" height="66" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="695.0" y="90" font-size="16" fill="#94a3b8" font-weight="bold" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">作者のところ</text>
+<text x="695.0" y="112" font-size="13.5" fill="#94a3b8" font-weight="normal" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">何も届かない</text>
+<rect x="30" y="196" width="760" height="230" rx="14" fill="#eef6ff" stroke="#2563eb" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="50" y="222" font-size="15" fill="#2563eb" font-weight="bold" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">学校の Google（Google Workspace の中）</text>
+<rect x="60" y="240" width="320" height="150" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="220.0" y="264" font-size="16" fill="#1e293b" font-weight="bold" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">スプレッドシート（共有ドライブ）</text>
+<text x="220.0" y="286" font-size="13.5" fill="#475569" font-weight="normal" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">基本時間割・日課変更・先生・学級</text>
+<text x="220.0" y="305" font-size="13.5" fill="#475569" font-weight="normal" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">会議・設定・記録・公開・閲覧URL</text>
+<text x="220.0" y="324" font-size="13.5" fill="#475569" font-weight="normal" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">バックアップ</text>
+<text x="220.0" y="343" font-size="13.5" fill="#475569" font-weight="normal" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">先生の氏名も、ここだけ</text>
+<rect x="460" y="240" width="300" height="150" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="610.0" y="264" font-size="16" fill="#1e293b" font-weight="bold" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">Apps Script（Web アプリ）</text>
+<text x="610.0" y="286" font-size="13.5" fill="#475569" font-weight="normal" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">app.html（画面）を届ける</text>
+<text x="610.0" y="305" font-size="13.5" fill="#475569" font-weight="normal" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">シートを読み書きする</text>
+<text x="610.0" y="324" font-size="13.5" fill="#475569" font-weight="normal" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">編集者かどうかを調べる</text>
+<text x="610.0" y="343" font-size="13.5" fill="#475569" font-weight="normal" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">同時の保存をロックで守る</text>
+<path d="M380,300 L460,300" fill="none" stroke="#0f766e" stroke-width="2.4" marker-start="url(#gs)" marker-end="url(#g)"/>
+<text x="420" y="290" font-size="13.5" fill="#0f766e" font-weight="bold" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">読み書き</text>
+<path d="M410,146 L410,196" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-dasharray="7 5" marker-end="url(#b)"/>
+<text x="400" y="176" font-size="14" fill="#2563eb" font-weight="bold" text-anchor="end" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">○ プログラム（先生が置く・1回）</text>
+<path d="M710,196 L700,136" fill="none" stroke="#b91c1c" stroke-width="2.4" stroke-dasharray="7 5" marker-end="url(#r)"/>
+<rect x="570" y="150" width="134.4" height="30" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<text x="580" y="170" font-size="14" fill="#b91c1c" font-weight="bold" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">× どの情報も</text>
+<rect x="30" y="760" width="220" height="92" rx="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="2.5"/>
+<text x="140.0" y="784" font-size="16" fill="#0f766e" font-weight="bold" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">先生Aの端末</text>
+<text x="140.0" y="806" font-size="13.5" fill="#475569" font-weight="normal" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">編集する</text>
+<text x="140.0" y="825" font-size="13.5" fill="#475569" font-weight="normal" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">学校のアカウント</text>
+<rect x="300" y="760" width="220" height="92" rx="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="2.5"/>
+<text x="410.0" y="784" font-size="16" fill="#0f766e" font-weight="bold" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">先生Bの端末</text>
+<text x="410.0" y="806" font-size="13.5" fill="#475569" font-weight="normal" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">編集する</text>
+<text x="410.0" y="825" font-size="13.5" fill="#475569" font-weight="normal" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">学校のアカウント</text>
+<rect x="570" y="760" width="220" height="92" rx="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="2.5"/>
+<text x="680.0" y="784" font-size="16" fill="#0f766e" font-weight="bold" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">見る人の端末</text>
+<text x="680.0" y="806" font-size="13.5" fill="#475569" font-weight="normal" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">生徒・先生</text>
+<text x="680.0" y="825" font-size="13.5" fill="#475569" font-weight="normal" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">閲覧用 URL（学校のアカウント）</text>
+<path d="M570,392 L570,560 L140,560 L140,758" fill="none" stroke="#7c3aed" stroke-width="2.4" marker-end="url(#d)"/>
+<path d="M100,758 L100,600 L530,600 L530,392" fill="none" stroke="#0f766e" stroke-width="2.4" marker-end="url(#g)"/>
+<path d="M610,392 L610,560 L410,560 L410,758" fill="none" stroke="#7c3aed" stroke-width="2.4" marker-end="url(#d)"/>
+<path d="M370,758 L370,620 L550,620 L550,392" fill="none" stroke="#0f766e" stroke-width="2.4" marker-end="url(#g)"/>
+<path d="M710,392 L710,758" fill="none" stroke="#7c3aed" stroke-width="2.4" marker-end="url(#d)"/>
+<rect x="40" y="440" width="403.20000000000005" height="90" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<text x="50" y="460" font-size="14" fill="#0f766e" font-weight="bold" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">↑ 行き（緑）：編集する端末 → Apps Script</text>
+<text x="50" y="480" font-size="14" fill="#0f766e" font-weight="bold" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">○ 変わった行だけ（保存のたび）</text>
+<text x="50" y="500" font-size="14" fill="#0f766e" font-weight="bold" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">○ 「新しい変更はある？」（5秒／30秒ごと）</text>
+<text x="50" y="520" font-size="14" fill="#b91c1c" font-weight="bold" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">× 変わっていない行</text>
+<rect x="425" y="640" width="275.52000000000004" height="70" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<text x="435" y="660" font-size="14" fill="#7c3aed" font-weight="bold" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">↓ 帰り（紫）：Apps Script → 端末</text>
+<text x="435" y="680" font-size="14" fill="#7c3aed" font-weight="bold" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">○ はじめの読み込み（全部）</text>
+<text x="435" y="700" font-size="14" fill="#7c3aed" font-weight="bold" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">○ ほかの先生が変えた行だけ</text>
+<rect x="570" y="450" width="224.00000000000003" height="90" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<text x="580" y="470" font-size="14" fill="#7c3aed" font-weight="bold" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">↓ 見る人へ（紫）</text>
+<text x="580" y="490" font-size="14" fill="#7c3aed" font-weight="bold" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">○ 公開した時間割</text>
+<text x="580" y="510" font-size="14" fill="#b91c1c" font-weight="bold" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">× 公開前の変更</text>
+<text x="580" y="530" font-size="14" fill="#b91c1c" font-weight="bold" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">× スプレッドシート</text>
+<text x="410" y="880" font-size="13.5" fill="#1e293b" font-weight="bold" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">Supabase・Vercel・Google Cloud は使いません。データは学校の Google の外に出ません</text>
+<text x="34" y="932" font-size="17" fill="#1e293b" font-weight="bold" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">ほかの先生の変更が届くしくみ</text>
+<line x1="30" y1="942" x2="790" y2="942" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="30" y="956" width="230" height="110" rx="8" fill="#ecfdf5" stroke="#0f766e" stroke-width="1"/>
+<text x="145" y="980" font-size="14" fill="#0f766e" font-weight="bold" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">① 先生Aが保存</text>
+<text x="46" y="1006" font-size="14" fill="#334155" font-weight="normal" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">変わった行だけを送る</text>
+<text x="46" y="1028" font-size="14" fill="#334155" font-weight="normal" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">ロックの中で、ほかの人が</text>
+<text x="46" y="1048" font-size="14" fill="#334155" font-weight="normal" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">先に変えていないか確かめる</text>
+<text x="272" y="1014" font-size="18" fill="#334155" font-weight="bold" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">→</text>
+<rect x="286" y="956" width="230" height="110" rx="8" fill="#eef6ff" stroke="#2563eb" stroke-width="1"/>
+<text x="401" y="980" font-size="14" fill="#2563eb" font-weight="bold" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">② 記録シート</text>
+<text x="302" y="1006" font-size="14" fill="#334155" font-weight="normal" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">通し番号（seq）を1つ進め</text>
+<text x="302" y="1028" font-size="14" fill="#334155" font-weight="normal" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">だれが・いつ・どの行を</text>
+<text x="302" y="1048" font-size="14" fill="#334155" font-weight="normal" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">変えたかを残す</text>
+<text x="528" y="1014" font-size="18" fill="#334155" font-weight="bold" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">→</text>
+<rect x="542" y="956" width="248" height="110" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1"/>
+<text x="666" y="980" font-size="14" fill="#7c3aed" font-weight="bold" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">③ 先生Bの画面</text>
+<text x="558" y="1006" font-size="14" fill="#334155" font-weight="normal" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">5秒（基本時間割）／30秒ごとに</text>
+<text x="558" y="1028" font-size="14" fill="#334155" font-weight="normal" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">通し番号だけ見て、新しければ</text>
+<text x="558" y="1048" font-size="14" fill="#334155" font-weight="normal" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">変わった行だけを受け取る</text>
+<text x="34" y="1092" font-size="14" fill="#475569" font-weight="normal" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">同じ授業を2人が変えたときは、あとの人の画面に「どちらの内容にするか」を選ぶ画面が出ます。</text>
+<text x="34" y="1130" font-size="17" fill="#1e293b" font-weight="bold" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">使う情報と、どこまで流れるか</text>
+<line x1="30" y1="1140" x2="790" y2="1140" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="30" y="1152" width="760" height="36" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<text x="42" y="1176" font-size="14" fill="#1e293b" font-weight="bold" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">プログラム</text>
+<text x="300" y="1176" font-size="13.5" fill="#2563eb" font-weight="bold" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">○ GitHub → 先生が学校のドライブに置く（1回）</text>
+<rect x="30" y="1194" width="760" height="36" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<text x="42" y="1218" font-size="14" fill="#1e293b" font-weight="bold" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">時間割・出張や行事のメモ</text>
+<text x="300" y="1218" font-size="13.5" fill="#0f766e" font-weight="bold" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">○ 端末 ⇄ Apps Script ⇄ スプレッドシート</text>
+<rect x="30" y="1236" width="760" height="36" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<text x="42" y="1260" font-size="14" fill="#1e293b" font-weight="bold" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">ほかの先生の変更</text>
+<text x="300" y="1260" font-size="13.5" fill="#0f766e" font-weight="bold" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">○ 変わった行だけ（5秒／30秒ごと）</text>
+<rect x="30" y="1278" width="760" height="36" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<text x="42" y="1302" font-size="14" fill="#1e293b" font-weight="bold" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">先生の氏名</text>
+<text x="300" y="1302" font-size="13.5" fill="#0f766e" font-weight="bold" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">○ スプレッドシート（学校の Google の中だけ）</text>
+<rect x="30" y="1320" width="760" height="36" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<text x="42" y="1344" font-size="14" fill="#1e293b" font-weight="bold" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">編集した先生のアドレス</text>
+<text x="300" y="1344" font-size="13.5" fill="#c2410c" font-weight="bold" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">○ 記録シート（だれが変えたか）</text>
+<rect x="30" y="1362" width="760" height="36" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<text x="42" y="1386" font-size="14" fill="#1e293b" font-weight="bold" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">閲覧用 URL</text>
+<text x="300" y="1386" font-size="13.5" fill="#0f766e" font-weight="bold" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">○ 公開した時間割だけを返す</text>
+<rect x="30" y="1404" width="760" height="36" rx="6" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+<text x="42" y="1428" font-size="14" fill="#94a3b8" font-weight="bold" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">生徒の情報</text>
+<text x="300" y="1428" font-size="13.5" fill="#94a3b8" font-weight="normal" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">－ 使わない</text>
+<rect x="30" y="1446" width="760" height="36" rx="6" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+<text x="42" y="1470" font-size="14" fill="#94a3b8" font-weight="bold" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">Supabase・Vercel</text>
+<text x="300" y="1470" font-size="13.5" fill="#94a3b8" font-weight="normal" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">－ 使わない</text>
+<rect x="30" y="1488" width="760" height="36" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<text x="42" y="1512" font-size="14" fill="#1e293b" font-weight="bold" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">作者のところへ</text>
+<text x="300" y="1512" font-size="13.5" fill="#b91c1c" font-weight="bold" text-anchor="start" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic UI',sans-serif">× 何も届かない</text>
+</svg>
