@@ -91,11 +91,19 @@
 </ul>
 <h2 id="データの保存場所">データの保存場所</h2>
 <p>データは、<strong>学校の Google ドライブに置いた、1つのスプレッドシート</strong>の中に入ります。コマナビのサーバーや、作者のところには、何も保存しません。</p>
-<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>学校の Google ドライブ（共有ドライブがおすすめ）</span></span>
-<span class="line"><span>└─ コマナビ（スプレッドシート） ← 時間割のデータは、全部ここ</span></span>
-<span class="line"><span>   ├─ シート：基本時間割・日課変更・先生・学級・会議・設定 …</span></span>
-<span class="line"><span>   └─ 拡張機能の Apps Script（コード.gs） ← 画面を出し、シートを読み書きする</span></span>
-<span class="line"><span>└─ app.html（コマナビの画面のファイル）</span></span></code></pre>
+<ul>
+<li><strong>学校の Google ドライブ</strong>（共有ドライブがおすすめ）
+<ul>
+<li><strong>コマナビ（スプレッドシート）</strong> … 時間割のデータは、全部ここ
+<ul>
+<li>シート：基本時間割・日課変更・先生・学級・会議・設定 など（下の表）</li>
+<li>拡張機能の Apps Script（コード.gs）… 画面を出し、シートを読み書きする</li>
+</ul>
+</li>
+<li><strong>app.html</strong> … コマナビの画面のファイル</li>
+</ul>
+</li>
+</ul>
 <h3 id="スプレッドシートの中のシート">スプレッドシートの中のシート</h3>
 <p>はじめて開いたときに、自動でできます。1行が1つのもの（1つの授業、1人の先生など）です。</p>
 <table>
