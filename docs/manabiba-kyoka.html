@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>マナビバの使用について（許可を得るための資料・ひな形）</title>
+<meta name="robots" content="noindex">
+<style>
+  @page { size: A4; margin: 10mm 12mm; }
+  :root { --ink: #1f2328; --muted: #57606a; --line: #8c959f; --soft: #eef1f4; --accent: #1f6feb; }
+  * { box-sizing: border-box; }
+  html { background: #e9ecef; }
+  body {
+    margin: 0; color: var(--ink); background: #fff;
+    font: 10pt/1.32 "BIZ UDPGothic", "Yu Gothic UI", "Yu Gothic", "Meiryo", "Hiragino Sans", sans-serif;
+  }
+  .page { width: 210mm; min-height: 297mm; margin: 8mm auto; padding: 10mm 12mm; background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.15); }
+  @media print {
+    html, body { background: #fff; }
+    .page { width: auto; min-height: 0; margin: 0; padding: 0; box-shadow: none; }
+  }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid var(--ink); padding-bottom: 2mm; margin-bottom: 3mm; }
+  h1 { font-size: 15pt; margin: 0; letter-spacing: .02em; }
+  .meta { font-size: 9pt; color: var(--muted); text-align: right; white-space: nowrap; }
+  .lead { margin: 0 0 3mm; }
+  h2 { font-size: 11pt; margin: 3mm 0 1.2mm; padding-left: 2mm; border-left: 4px solid var(--accent); }
+  p { margin: 0 0 1.5mm; }
+  table { width: 100%; border-collapse: collapse; margin: 0 0 2mm; table-layout: fixed; }
+  th, td { border: 1px solid var(--line); padding: .7mm 1.5mm; vertical-align: top; text-align: left; }
+  th { background: var(--soft); font-weight: bold; font-size: 9.5pt; }
+  .data col.c1 { width: 21%; } .data col.c2 { width: 43%; } .data col.c3 { width: 36%; }
+  .ask col.c1 { width: 52%; } .ask col.c2 { width: 22%; } .ask col.c3 { width: 26%; }
+  .ask td { height: 9mm; vertical-align: middle; }
+  .check { line-height: 1.5; }
+  .ask .no { display: inline-block; width: 1.4em; font-weight: bold; }
+  .check { white-space: nowrap; font-size: 9.5pt; vertical-align: middle; }
+  .check span { display: inline-block; margin-right: 1.5mm; }
+  .check span::before { content: ""; display: inline-block; width: 3mm; height: 3mm; border: 1px solid var(--ink); margin-right: .8mm; vertical-align: -0.4mm; }
+  .note { font-size: 9pt; color: var(--muted); }
+  ul.rules { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 1.2mm 4mm; font-size: 9.5pt; }
+  ul.rules li { border-left: 2px solid var(--soft); padding-left: 2mm; }
+  ul.rules li b { display: block; }
+  .opinion { border: 1px solid var(--line); height: 16mm; padding: 1.2mm 1.8mm; font-size: 9pt; color: var(--muted); margin-bottom: 2mm; }
+  .sign { display: flex; justify-content: flex-end; gap: 10mm; font-size: 9.5pt; margin-top: 2mm; }
+  .sign span { border-bottom: 1px solid var(--ink); min-width: 45mm; display: inline-block; padding-bottom: .5mm; }
+  b { font-weight: bold; }
+  .howto { max-width: 210mm; margin: 8mm auto 0; padding: 3mm 5mm; background: #fff8c5; border: 1px solid #d4a72c; border-radius: 2mm; font-size: 10pt; }
+  .howto ul { margin: 1mm 0 0; padding-left: 5mm; }
+  .page[contenteditable]:focus { outline: 2px dashed #d4a72c; outline-offset: 2mm; }
+  @media print { .howto { display: none; } }
+  .try { background: var(--soft); padding: 2mm 3mm; border-radius: 1.5mm; font-size: 9.5pt; margin: 0 0 2mm; }
+  .try a { color: var(--accent); text-decoration: none; word-break: break-all; }
+  .qrs { display: flex; gap: 6mm; margin-top: 1.5mm; }
+  .qrs figure { display: flex; align-items: center; gap: 2.5mm; margin: 0; flex: 1; }
+  .qrs svg { width: 20mm; height: 20mm; flex: none; background: #fff; padding: 1mm; }
+  .qrs figcaption { font-size: 8.5pt; line-height: 1.35; }
+  .page { position: relative; }
+  .pno { position: absolute; bottom: 6mm; left: 0; right: 0; text-align: center; font-size: 8.5pt; color: var(--muted); }
+  @media print { .page { min-height: 277mm; } .page + .page { break-before: page; } }
+  .ask td { height: 12mm; }
+  .opinion { height: 40mm; }
+  .ask .no { width: 1.9em; }
+  .data4 col.c1 { width: 22%; } .data4 col.c2 { width: 34%; } .data4 col.c3 { width: 22%; } .data4 col.c4 { width: 22%; }
+</style>
+</head>
+<body>
+<div class="howto">
+  <b>この資料について</b>：マナビバを使いたい先生が、学校で許可を得るときに使うひな形です（マナビバ 0.5.9 の内容）。
+  <ul>
+    <li>文字をクリックすると、その場で書き換えられます。提出日・申請者を書き、学校に合わない項目（AI で付箋を分ける・資料置き場など）は消してください。</li>
+    <li>書き換えたら、Ctrl＋P で印刷するか、「PDF に保存」してください（A4・3枚）。書き換えた内容は、このページを閉じると消えます。</li>
+    <li>この説明の枠は、印刷されません。</li>
+  </ul>
+</div>
+<div class="page" contenteditable="true" spellcheck="false">
+
+  <header>
+    <h1>授業のノートアプリ「マナビバ」の使用について</h1>
+    <div class="meta">提出日　　　年　　月　　日<br>申請者</div>
+  </header>
+
+  <p class="lead">理科の授業で、ノートと協同学習のアプリ「マナビバ」を使いたいと考えています。使ってよいかどうか、ご判断をお願いします。アプリは学校の Google アカウントの中で動き、名簿・記録・ノートは先生のドライブに保存します。作者や外部のサーバーには送りません。外に送るのは、下の表で「送る」とした場合だけです。</p>
+
+  <h2>マナビバとは</h2>
+  <p>毎時間のノートを、生徒1人1冊の Google スライドにまとめるアプリです。生徒は Chromebook で、学校のアカウントのまま開きます。授業中は、問いかけへの答え、気づきの付箋、班のノートの同時編集、手書き、実験データの記録、質問・「助けて」・反応のボタンを使えます。先生は授業の画面で答えや付箋を集め、大きな画面に映します。宿題の提出と評価は、別の鍵付きの画面で扱います。学校の Google アカウントにテンプレートをコピーして使います。作者が個人で作り、無料で公開しています。</p>
+  <div class="try">
+    <b>試してみるには</b>：見本（ログイン不要）を開くと、架空のクラスで、先生と生徒の画面を試せます。データは開いた端末の中だけにあり、外には送りません。<br>
+    <a href="https://yoshifumi-tsubomoto.github.io/manabiba/demo/">yoshifumi-tsubomoto.github.io/manabiba/demo/</a>　／　紹介：<a href="https://yoshifumi-tsubomoto.github.io/apps/manabiba/">yoshifumi-tsubomoto.github.io/apps/manabiba/</a>
+  </div>
+
+  <h2>データの置き場所</h2>
+  <table class="data4">
+    <colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup>
+    <thead><tr><th>データ</th><th>置き場所</th><th>見られる人</th><th>外に送るか</th></tr></thead>
+    <tbody>
+      <tr><td>名簿（学年・組・番号・氏名・メールアドレス）</td><td>マナビバのスプレッドシート（先生のドライブ）</td><td>先生だけ</td><td>送らない</td></tr>
+      <tr><td>授業・提出・評価・成績の記録、問いかけの答え、付箋、質問、実験データ</td><td>同上</td><td>先生。生徒は自分の分と、先生が映したものだけ</td><td>送らない</td></tr>
+      <tr><td>生徒のノート（Google スライド）</td><td>先生のドライブの「年度／クラス／単元／ノート」</td><td>その生徒（編集者）と先生</td><td>送らない</td></tr>
+      <tr><td>班のノート、班で共有した写真や動画</td><td>先生のドライブの班のフォルダ</td><td>その班の生徒と先生</td><td>送らない</td></tr>
+      <tr><td>資料置き場の資料</td><td>先生のドライブ</td><td>学校のアカウントで、リンクを知っている人</td><td>送らない（個人情報は置かない）</td></tr>
+      <tr><td>AI で付箋を分ける（Gemini）</td><td>先生が付箋の文を、学校のアカウントの Gemini に手で貼る（学校で Gemini が使える場合）</td><td>―</td><td>送る（付箋の文と種類だけ。名前は渡さない。使うときだけ）</td></tr>
+      <tr><td>AI で付箋を分ける（Claude API）</td><td>アプリが付箋の文を、学校の外の AI に自動で送る</td><td>―</td><td>送る（同上。1か月の上限額を決める）</td></tr>
+      <tr><td>新しい版の知らせ</td><td>先生の画面が、公開されている版の番号のファイルを読みに行く</td><td>―</td><td>学校のデータは送らない</td></tr>
+    </tbody>
+  </table>
+  <p class="note">AI は、初期設定で使うか使わないかを選べます。使わなければ、生徒の書いたものは外に出ません。</p>
+
+  <div class="pno">1 / 3</div>
+</div>
+
+<div class="page" contenteditable="true" spellcheck="false">
+  <header>
+    <h1>授業のノートアプリ「マナビバ」の使用について（安全面）</h1>
+    <div class="meta">提出日　　　年　　月　　日<br>申請者</div>
+  </header>
+
+  <h2>心配されることと、マナビバでの対応</h2>
+  <table>
+    <colgroup><col style="width:28%"><col></colgroup>
+    <thead><tr><th>心配されること</th><th>マナビバでの対応</th></tr></thead>
+    <tbody>
+      <tr><td>映している画面から、評価や成績が見える</td><td>評価・成績の画面は、推測できない鍵の付いた別の URL でだけ開けます。授業や教室の画面からはリンクがありません。サーバーの処理でも、毎回「だれが呼んだか」を確かめます</td></tr>
+      <tr><td>ほかの生徒のノートや答えの書き換え</td><td>生徒が書けるのは、自分のノートと答え、自分の班のノートだけです</td></tr>
+      <tr><td>映したときに名前が出る</td><td>質問・「助けて」・付箋を映すときは、名前を出すかどうかを先生が選べます</td></tr>
+      <tr><td>記録のスプレッドシートが生徒に見られる</td><td>先生のドライブに置き、生徒とは共有しません</td></tr>
+      <tr><td>学校の外の人や、名簿にない人が開く</td><td>学校のアカウントの人だけが開けます。名簿にない人は、生徒の画面に入れません</td></tr>
+      <tr><td>先生が生徒の画面を確かめるとき</td><td>「生徒として見る」は見るだけで、書き込みはサーバーで止めます。試すときは、名簿に入れない「確認用の生徒」を使い、提出の人数や評価には数えません</td></tr>
+      <tr><td>AI への情報の持ち出し</td><td>先生が使う設定にして「AIで分ける」を押したときだけです。渡すのは付箋の文と種類だけで、名前は渡しません。API キーは画面にもシートにも出しません</td></tr>
+      <tr><td>授業中の私語や、関係ないやりとり</td><td>質問・「助けて」・反応は先生の画面に出るだけで、生徒どうしのチャットはありません</td></tr>
+    </tbody>
+  </table>
+
+  <h2>残る課題と、想定している対応</h2>
+  <table>
+    <colgroup><col style="width:18%"><col style="width:38%"><col></colgroup>
+    <thead><tr><th>課題</th><th>内容</th><th>想定している対応</th></tr></thead>
+    <tbody>
+      <tr><td>本文の中の名前</td><td>ノートや付箋に、生徒がほかの人の名前などを書くことがあります</td><td>書いてよいこと・いけないことを授業で指導する。映す前に先生が確かめる</td></tr>
+      <tr><td>保存の期間</td><td>ノートと記録が、年度ごとにたまっていきます</td><td>学校の文書の保存のきまりに合わせて残す年数を決め、過ぎた分を消す</td></tr>
+      <tr><td>卒業のあと</td><td>ノートの持ち主は、先生のアカウントです</td><td>残したい生徒は、卒業前に自分のドライブにコピーする。そのあと共有を外して消す</td></tr>
+      <tr><td>保守</td><td>個人が作ったアプリで、メーカーの保守はありません</td><td>手引きのとおりに運用する。新しい版はファイルを貼り替えて更新する。動かないときは紙のノートに切り替える</td></tr>
+      <tr><td>引き継ぎ</td><td>アプリとノートは、導入した先生のアカウントの権限で動きます</td><td>異動や退職の前に、引き継ぐ先生と移し方を相談する</td></tr>
+      <tr><td>AI の費用（Claude API を使う場合）</td><td>使った分だけ、API キーの持ち主に請求されます</td><td>1か月の上限額を決める。公費か私費かを決める</td></tr>
+    </tbody>
+  </table>
+
+  <h2>試験利用の進め方（案）</h2>
+  <p>① 生徒に使い方と、書いてよいこと・いけないことを説明する　→　② 1クラスで試し、Chromebook での動きと利用のきまりを確かめる　→　③ 担当するほかのクラスに広げる　→　④ 学期の終わりに報告し、続けるかを見直す</p>
+
+  <div class="pno">2 / 3</div>
+</div>
+
+<div class="page" contenteditable="true" spellcheck="false">
+  <header>
+    <h1>授業のノートアプリ「マナビバ」の使用について（判断のお願い）</h1>
+    <div class="meta">提出日　　　年　　月　　日<br>申請者</div>
+  </header>
+
+  <h2>許可をお願いしたいこと</h2>
+  <p>次の10のことについて、判断をいただけますか。「判断」の欄の□に✓を付け、ご意見があれば右の欄にお書きください。</p>
+  <table class="ask">
+    <colgroup><col class="c1"><col class="c2"><col class="c3"></colgroup>
+    <thead><tr><th>お願いすること</th><th>判断</th><th>ご意見・条件</th></tr></thead>
+    <tbody>
+      <tr><td><span class="no">1.</span>理科の授業で、マナビバを使う（学校の Google アカウントのまま。生徒は Chromebook で使います）</td><td class="check"><span>許可</span><span>条件つき</span><br><span>不可</span><span>要相談</span></td><td></td></tr>
+      <tr><td><span class="no">2.</span>名簿と、授業・提出・評価の記録を、マナビバのスプレッドシート（先生のドライブ）に保存する</td><td class="check"><span>許可</span><span>条件つき</span><br><span>不可</span><span>要相談</span></td><td></td></tr>
+      <tr><td><span class="no">3.</span>生徒のノート（Google スライド）を先生のドライブに作り、その生徒を編集者として共有する</td><td class="check"><span>許可</span><span>条件つき</span><br><span>不可</span><span>要相談</span></td><td></td></tr>
+      <tr><td><span class="no">4.</span>班のノートと、班で撮った写真や動画を、その班の生徒と共有する</td><td class="check"><span>許可</span><span>条件つき</span><br><span>不可</span><span>要相談</span></td><td></td></tr>
+      <tr><td><span class="no">5.</span>授業中に、生徒の答え・付箋・質問を大きな画面に映す（名前を出すかは先生が選びます）</td><td class="check"><span>許可</span><span>条件つき</span><br><span>不可</span><span>要相談</span></td><td></td></tr>
+      <tr><td><span class="no">6.</span>ノートと記録を残す期間</td><td class="check"><span>卒業まで</span><span>3年</span><br><span>5年</span><span>要相談</span></td><td></td></tr>
+      <tr><td><span class="no">7.</span>「AIで分ける」を、学校のアカウントの Gemini で使う（付箋の文だけを先生が手で貼ります。名前は渡しません）</td><td class="check"><span>許可</span><span>条件つき</span><br><span>不可</span><span>要相談</span></td><td></td></tr>
+      <tr><td><span class="no">8.</span>「AIで分ける」を、Claude API（学校の外の AI）で使う（付箋の文だけを自動で送ります。名前は渡しません。1か月の上限額を決めます）</td><td class="check"><span>許可</span><span>条件つき</span><br><span>不可</span><span>要相談</span></td><td></td></tr>
+      <tr><td><span class="no">9.</span>8に、教育委員会の許可や保護者の同意が要りますか</td><td class="check"><span>要る</span><span>要らない</span></td><td></td></tr>
+      <tr><td><span class="no">10.</span>ほかの先生にすすめる、校内研修で紹介する</td><td class="check"><span>許可</span><span>条件つき</span><br><span>不可</span><span>要相談</span></td><td></td></tr>
+    </tbody>
+  </table>
+  <div class="opinion">全体についてのご意見</div>
+
+  <div class="sign"><div>確認日 <span></span></div><div>確認者 <span></span></div></div>
+  <div class="pno">3 / 3</div>
+</div>
+</body>
+</html>
