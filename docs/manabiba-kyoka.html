@@ -139,8 +139,8 @@
       <tr><td>保存の期間</td><td>ノートと記録が、年度ごとにたまっていきます</td><td>学校の文書の保存のきまりがあれば、残す年数を決め、過ぎた分を消す</td></tr>
       <tr><td>進級のあと</td><td>ノートの持ち主は、先生のアカウントです</td><td>残したい生徒は、卒業前に自分のドライブにコピーする。そのあと共有を外して消す</td></tr>
       <tr><td>保守</td><td>個人が作ったアプリで、メーカーの保守はありません</td><td>手引きのとおりに運用する。新しい版はファイルを貼り替えて更新する。動かないときは紙のノートに切り替える</td></tr>
-      <tr><td>引き継ぎ</td><td>アプリとノートは、導入した先生のアカウントの権限で動きます</td><td>異動や退職の前に、引き継ぐ先生と移し方を相談する</td></tr>
-      <tr><td>AI の費用（Claude API を使う場合）</td><td>使った分だけ、API キーの持ち主に請求されます</td><td>1か月の上限額を決める。公費か私費かを決める</td></tr>
+      <tr><td>引き継ぎ</td><td>アプリとノートは、導入した先生のアカウントの権限で動きます</td><td>データは次年度には持ち越さない</td></tr>
+      <tr><td>AI の費用（Claude API を使う場合）</td><td>使った分だけ、API キーの持ち主に請求されます</td><td>1か月の上限額を決める。私費でもよい</td></tr>
     </tbody>
   </table>
 
@@ -157,21 +157,18 @@
   </header>
 
   <h2>許可をお願いしたいこと</h2>
-  <p>次の10のことについて、判断をいただけますか。「判断」の欄の□に✓を付け、ご意見があれば右の欄にお書きください。</p>
+  <p>次の7つのことについて、判断をいただけますか。「判断」の欄の□に✓を付け、ご意見があれば右の欄にお書きください。</p>
   <table class="ask">
     <colgroup><col class="c1"><col class="c2"><col class="c3"></colgroup>
     <thead><tr><th>お願いすること</th><th>判断</th><th>ご意見・条件</th></tr></thead>
     <tbody>
       <tr><td><span class="no">1.</span>理科の授業で、マナビバを使う（学校の Google アカウントのまま。生徒は Chromebook で使います）</td><td class="check"><span>許可</span><span>条件つき</span><br><span>不可</span><span>要相談</span></td><td></td></tr>
-      <tr><td><span class="no">2.</span>名簿と、授業・提出・評価の記録を、マナビバのスプレッドシート（先生のドライブ）に保存する</td><td class="check"><span>許可</span><span>条件つき</span><br><span>不可</span><span>要相談</span></td><td></td></tr>
-      <tr><td><span class="no">3.</span>生徒のノート（Google スライド）を先生のドライブに作り、その生徒を編集者として共有する</td><td class="check"><span>許可</span><span>条件つき</span><br><span>不可</span><span>要相談</span></td><td></td></tr>
-      <tr><td><span class="no">4.</span>班のノートと、班で撮った写真や動画を、その班の生徒と共有する</td><td class="check"><span>許可</span><span>条件つき</span><br><span>不可</span><span>要相談</span></td><td></td></tr>
-      <tr><td><span class="no">5.</span>授業中に、生徒の答え・付箋・質問を大きな画面に映す（名前を出すかは先生が選びます）</td><td class="check"><span>許可</span><span>条件つき</span><br><span>不可</span><span>要相談</span></td><td></td></tr>
-      <tr><td><span class="no">6.</span>ノートと記録を残す期間</td><td class="check"><span>卒業まで</span><span>3年</span><br><span>5年</span><span>要相談</span></td><td></td></tr>
-      <tr><td><span class="no">7.</span>「AIで分ける」を、学校のアカウントの Gemini で使う（付箋の文だけを先生が手で貼ります。名前は渡しません）</td><td class="check"><span>許可</span><span>条件つき</span><br><span>不可</span><span>要相談</span></td><td></td></tr>
-      <tr><td><span class="no">8.</span>「AIで分ける」を、Claude API（学校の外の AI）で使う（付箋の文だけを自動で送ります。名前は渡しません。1か月の上限額を決めます）</td><td class="check"><span>許可</span><span>条件つき</span><br><span>不可</span><span>要相談</span></td><td></td></tr>
-      <tr><td><span class="no">9.</span>8に、教育委員会の許可や保護者の同意が要りますか</td><td class="check"><span>要る</span><span>要らない</span></td><td></td></tr>
-      <tr><td><span class="no">10.</span>ほかの先生にすすめる、校内研修で紹介する</td><td class="check"><span>許可</span><span>条件つき</span><br><span>不可</span><span>要相談</span></td><td></td></tr>
+      <tr><td><span class="no">2.</span>名簿と、授業・提出・評価の記録を、マナビバのスプレッドシート（先生のドライブや共有ドライブ）に保存する</td><td class="check"><span>許可</span><span>条件つき</span><br><span>不可</span><span>要相談</span></td><td></td></tr>
+      <tr><td><span class="no">3.</span>生徒のノート（Google スライド）を先生のドライブや共有ドライブに作り、その生徒を編集者として共有する</td><td class="check"><span>許可</span><span>条件つき</span><br><span>不可</span><span>要相談</span></td><td></td></tr>
+      <tr><td><span class="no">4.</span>「AIで分ける」を、学校のアカウントの Gemini で使う（付箋の文だけを先生が手で貼ります。名前は渡しません）</td><td class="check"><span>許可</span><span>条件つき</span><br><span>不可</span><span>要相談</span></td><td></td></tr>
+      <tr><td><span class="no">5.</span>「AIで分ける」を、Claude API（学校の外の AI）で使う（付箋の文だけを自動で送ります。名前は渡しません。1か月の上限額を決めます）</td><td class="check"><span>許可</span><span>条件つき</span><br><span>不可</span><span>要相談</span></td><td></td></tr>
+      <tr><td><span class="no">6.</span>5に、教育委員会の許可や保護者の同意が要りますか</td><td class="check"><span>要る</span><span>要らない</span></td><td></td></tr>
+      <tr><td><span class="no">7.</span>ほかの先生にすすめる、校内研修で紹介する</td><td class="check"><span>許可</span><span>条件つき</span><br><span>不可</span><span>要相談</span></td><td></td></tr>
     </tbody>
   </table>
   <div class="opinion">全体についてのご意見</div>
